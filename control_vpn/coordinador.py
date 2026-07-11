@@ -4,6 +4,11 @@ import pandas as pd
 
 from .utils import normalizar_entero
 from .procesadores.procesador_sctr import procesar_ruta_sctr
+from .procesadores.procesador_cartas_enviadas_obra import procesar_ruta_cartas_enviadas_obra
+from .procesadores.procesador_cartas_enviadas_lima import procesar_ruta_cartas_enviadas_lima
+from .procesadores.procesador_cartas_recibidas_obra import procesar_ruta_cartas_recibidas_obra
+from .procesadores.procesador_cartas_recibidas_lima import procesar_ruta_cartas_recibidas_lima
+
 
 
 # ============================================================
@@ -11,7 +16,11 @@ from .procesadores.procesador_sctr import procesar_ruta_sctr
 # ============================================================
 
 PROCESADORES_POR_ID_DOC: Dict[int, Callable] = {
-    2: procesar_ruta_sctr,
+    1: procesar_ruta_sctr,
+    2: procesar_ruta_cartas_enviadas_obra,
+    3: procesar_ruta_cartas_enviadas_lima,
+    4: procesar_ruta_cartas_recibidas_obra, 
+    5: procesar_ruta_cartas_recibidas_lima,
 }
 
 
@@ -75,6 +84,7 @@ def generar_df_rutas_coordinadas(
     - ruta
     - tipo_doc
     - función_procesadora
+    - nombre_función_procesadora
     - estado_coordinación
     - observación_coordinación
     """
